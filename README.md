@@ -12,7 +12,7 @@ TTJ trata-se de jogo de tabuleiro baseado no jogo Cappuccino que comporta até 4
 
 O tabuleiro inicialmente dispõe da mesma quantidade de peças de cada cor que representa um jogador. Em cada jogada, o jogador seleciona uma peça de sua cor e verifica ao seu redor - área de 8 - se há alguma peça disponível; caso positivo, a pilha/peça atual é empilhada sobre a aquela selecionada, e o espaço desta é dado como vazio.  Outro detalhe importante é que cada jogada só pode acontecer caso a pilha de destino seja menor ou igual a pilha do jogador. O jogo acaba no momento em que não seja mais possível realizar jogadas.
 
-Cada jogador tem é apresentado por uma cor ___Azul, vermelho, amarelo e branco___.
+Cada jogador tem é apresentado por uma cor ___Azul, vermelho, laranja e branco___.
 
 ## Configurações de Jogo
 
