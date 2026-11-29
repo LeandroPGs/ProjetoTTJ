@@ -9,18 +9,18 @@ struct elemento
     struct elemento * prox;
 };
 
-pilha *** criartabuleiro(int tam, int njogadores)
+pilha ** criartabuleiro(int tam, int njogadores)
 {
     if(tam < 5 || tam > 10 || njogadores < 2 || njogadores > 4) //verifica se o tamanho do tabuleiro está dentro do limite permitido
     {
         return NULL;
     }
 
-    pilha *** novatb = (pilha***)malloc(tam * sizeof(pilha**)); //aloco um vetor de pilhas de tamanho tam
+    pilha ** novatb = (pilha**)malloc(tam * sizeof(pilha*)); //aloco um vetor de pilhas de tamanho tam
 
     for (int i = 0; i < tam; i++) //cada ponteiro do vetor aponta para outro vetor de tamanho tam, formando assim uma matriz
     {
-        novatb[i] = (pilha**)malloc(tam * sizeof(pilha*));
+        novatb[i] = (pilha*)malloc(tam * sizeof(pilha));
     }
 
     bool meiovazio = false;
@@ -39,7 +39,7 @@ pilha *** criartabuleiro(int tam, int njogadores)
 
         for (int j = 0; j < tam; j++)
         {
-            novatb[i][j] = (pilha*)malloc(sizeof(pilha)); //aloca pilha da posição do tabuleiro
+            novatb[i][j] = (struct elemento *)malloc(sizeof(struct elemento)); //aloca pilha da posição do tabuleiro
             if(meiovazio && i == tam/2 && j == tam/2) //verifica se a posição atual é o meio, se verdadeiro e meiovazio também verdadeiro, posição será vazia.
             {
                 novatb[i][j] = NULL;
@@ -82,7 +82,7 @@ pilha *** criartabuleiro(int tam, int njogadores)
     return novatb;
 }
 
-void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
+void exibirtabuleiro(pilha **tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
 {
     if(tabuleiro == NULL)
     {

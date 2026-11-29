@@ -5,10 +5,10 @@
 
 int main() //testes das funções criadas
 {
-    pilha *** tabuleiro;
+    pilha ** tabuleiro;
 
-    int njogadores = 3;
-    int tamtb = 6;
+    int njogadores = 2;
+    int tamtb = 5;
 
     tabuleiro = criartabuleiro(tamtb, njogadores);
     exibirtabuleiro(tabuleiro, tamtb);
