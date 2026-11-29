@@ -9,18 +9,18 @@ struct elemento
     struct elemento * prox;
 };
 
-pilha ** criartabuleiro(int tam, int njogadores)
+pilha *** criartabuleiro(int tam, int njogadores)
 {
     if(tam < 5 || tam > 10 || njogadores < 2 || njogadores > 4) //verifica se o tamanho do tabuleiro está dentro do limite permitido
     {
         return NULL;
     }
 
-    pilha ** novatb = (pilha**)malloc(tam * sizeof(pilha*)); //aloco um vetor de pilhas de tamanho tam
+    pilha *** novatb = (pilha***)malloc(tam * sizeof(pilha**)); //aloco um vetor de pilhas de tamanho tam
 
     for (int i = 0; i < tam; i++) //cada ponteiro do vetor aponta para outro vetor de tamanho tam, formando assim uma matriz
     {
-        novatb[i] = (pilha*)malloc(tam * sizeof(pilha));
+        novatb[i] = (pilha**)malloc(tam * sizeof(pilha*));
     }
 
     bool meiovazio = false;
@@ -39,10 +39,10 @@ pilha ** criartabuleiro(int tam, int njogadores)
 
         for (int j = 0; j < tam; j++)
         {
-            novatb[i][j] = (struct elemento *)malloc(sizeof(struct elemento)); //aloca pilha da posição do tabuleiro
+            novatb[i][j] = (pilha*)malloc(sizeof(pilha)); //aloca pilha da posição do tabuleiro
             if(meiovazio && i == tam/2 && j == tam/2) //verifica se a posição atual é o meio, se verdadeiro e meiovazio também verdadeiro, posição será vazia.
             {
-                novatb[i][j] = NULL;
+                *(novatb[i][j]) = NULL;
                 continue;
             }
             gerarnovapeca: //label utilizada para a instrução goto: regera a cor da peça da posição atual caso a cor anterior ultrapasse sua quantidade máxima (limp)
@@ -52,29 +52,33 @@ pilha ** criartabuleiro(int tam, int njogadores)
             {
                 if(j1 >= limp) goto gerarnovapeca; //se peça atual já chegou ao limite permitido, retorne para gerarnovapeca(label) e gere outra cor/jogador aleatório
                 j1++;
-                novatb[i][j]->cor = 'A';
-                novatb[i][j]->prox = NULL;
+                (*novatb[i][j]) = (struct elemento*)malloc(sizeof(struct elemento));
+                (*novatb[i][j])->cor = 'A';
+                (*novatb[i][j])->prox = NULL;
             }
             else if(p == 1)
             {
                 if(j2 >= limp) goto gerarnovapeca;
                 j2++;
-                novatb[i][j]->cor = 'V';
-                novatb[i][j]->prox = NULL;
+                (*novatb[i][j]) = (struct elemento*)malloc(sizeof(struct elemento));
+                (*novatb[i][j])->cor = 'V';
+                (*novatb[i][j])->prox = NULL;
             }
             else if(p == 2)
             {
                 if(j3 >= limp) goto gerarnovapeca;
                 j3++;
-                novatb[i][j]->cor = 'B';
-                novatb[i][j]->prox = NULL;
+                (*novatb[i][j]) = (struct elemento*)malloc(sizeof(struct elemento));
+                (*novatb[i][j])->cor = 'B';
+                (*novatb[i][j])->prox = NULL;
             }
             else if(p == 3)
             {
                 if(j4 >= limp) goto gerarnovapeca;
                 j4++;
-                novatb[i][j]->cor = 'L';
-                novatb[i][j]->prox = NULL;
+                (*novatb[i][j]) = (struct elemento*)malloc(sizeof(struct elemento));
+                (*novatb[i][j])->cor = 'L';
+                (*novatb[i][j])->prox = NULL;
             }
         }
     }
@@ -82,7 +86,7 @@ pilha ** criartabuleiro(int tam, int njogadores)
     return novatb;
 }
 
-void exibirtabuleiro(pilha **tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
+void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
 {
     if(tabuleiro == NULL)
     {
@@ -95,9 +99,9 @@ void exibirtabuleiro(pilha **tabuleiro, int tam) //essa função é temporária 
         for (int j = 0; j < tam; j++)
         {
 
-            if(tabuleiro[i][j] != NULL)
+            if(*(tabuleiro[i][j]) != NULL)
             {
-                printf("[%c] ", tabuleiro[i][j]->cor);
+                printf("[%c] ", (*tabuleiro[i][j])->cor);
             }
             else
             {
@@ -110,3 +114,32 @@ void exibirtabuleiro(pilha **tabuleiro, int tam) //essa função é temporária 
     return;
 }
 
+int empilhar(pilha * P1, pilha * P2){
+
+    if(P1 == NULL || P2 == NULL) return -1;
+
+    pilha * aux;
+    pilha P1INVERTIDA = NULL;
+    aux = &P1INVERTIDA;
+
+    while ((*P1) != NULL)
+    {
+        *aux = (*P1);
+        (*aux)->prox = NULL;
+        aux = &(*aux)->prox;
+        (*P1) = (*P1)->prox;
+    }
+
+    pilha prox;
+
+    while (P1INVERTIDA != NULL)
+    {
+        prox = P1INVERTIDA->prox;
+        P1INVERTIDA->prox = (*P2);
+        (*P2) = P1INVERTIDA;
+        P1INVERTIDA = prox;
+    }
+
+    return 1;
+
+}
