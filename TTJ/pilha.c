@@ -1,1 +1,112 @@
-#include "pilha.h"
+#include "Pilha.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+struct elemento
+{
+    char cor; //Optei representar a cor da peça por meio de um char (A - Azul; B - Branco; L - Laranja; V - Vermelho)
+    struct elemento * prox;
+};
+
+pilha *** criartabuleiro(int tam, int njogadores)
+{
+    if(tam < 5 || tam > 10 || njogadores < 2 || njogadores > 4) //verifica se o tamanho do tabuleiro está dentro do limite permitido
+    {
+        return NULL;
+    }
+
+    pilha *** novatb = (pilha***)malloc(tam * sizeof(pilha**)); //aloco um vetor de pilhas de tamanho tam
+
+    for (int i = 0; i < tam; i++) //cada ponteiro do vetor aponta para outro vetor de tamanho tam, formando assim uma matriz
+    {
+        novatb[i] = (pilha**)malloc(tam * sizeof(pilha*));
+    }
+
+    bool meiovazio = false;
+    if((tam*tam) % njogadores != 0) //verifica se o meio do tabuleiro será vazio através da verificação do resto entre o número de peças e o nº de jogadores (se != 0 o meio é vazio para equilibrar)
+    {
+        meiovazio = true;
+    }
+
+    int j1 = 0, j2 = 0, j3 = 0, j4 = 0; //variáveis que salvam o número de peças de cada cor/jogador já salvas no tabuleiro até o momento
+    int limp = (tam*tam) / njogadores; //determina o nº máximo de peças de cada jogador/cor no tabuleiro
+    int p; //peça randomizada que será colocada na posição
+    srand(time(NULL)); //função que randomiza números
+
+    for (int i = 0; i < tam; i++)
+    {
+
+        for (int j = 0; j < tam; j++)
+        {
+            novatb[i][j] = (pilha*)malloc(sizeof(pilha)); //aloca pilha da posição do tabuleiro
+            if(meiovazio && i == tam/2 && j == tam/2) //verifica se a posição atual é o meio, se verdadeiro e meiovazio também verdadeiro, posição será vazia.
+            {
+                novatb[i][j] = NULL;
+                continue;
+            }
+            gerarnovapeca: //label utilizada para a instrução goto: regera a cor da peça da posição atual caso a cor anterior ultrapasse sua quantidade máxima (limp)
+            p = rand() % njogadores; //rand() gera valores inteiros aleatórios, então para estar dentro do limite de valores (0 até 3 quando 4 jogadores, por exemplo) é feito o resto com nº de jogadores do tabuleiro.
+
+            if(p == 0)
+            {
+                if(j1 >= limp) goto gerarnovapeca; //se peça atual já chegou ao limite permitido, retorne para gerarnovapeca(label) e gere outra cor/jogador aleatório
+                j1++;
+                novatb[i][j]->cor = 'A';
+                novatb[i][j]->prox = NULL;
+            }
+            else if(p == 1)
+            {
+                if(j2 >= limp) goto gerarnovapeca;
+                j2++;
+                novatb[i][j]->cor = 'V';
+                novatb[i][j]->prox = NULL;
+            }
+            else if(p == 2)
+            {
+                if(j3 >= limp) goto gerarnovapeca;
+                j3++;
+                novatb[i][j]->cor = 'B';
+                novatb[i][j]->prox = NULL;
+            }
+            else if(p == 3)
+            {
+                if(j4 >= limp) goto gerarnovapeca;
+                j4++;
+                novatb[i][j]->cor = 'L';
+                novatb[i][j]->prox = NULL;
+            }
+        }
+    }
+
+    return novatb;
+}
+
+void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
+{
+    if(tabuleiro == NULL)
+    {
+        printf("ERRO AO EXIBIR TABULEIRO: PONTEIRO PARA O TABULEIRO VAZIO");
+        return;
+    }
+
+    for (int i = 0; i < tam; i++)
+    {
+        for (int j = 0; j < tam; j++)
+        {
+
+            if(tabuleiro[i][j] != NULL)
+            {
+                printf("[%c] ", tabuleiro[i][j]->cor);
+            }
+            else
+            {
+                printf("[ ] ");
+            }
+        }
+        putchar('\n');
+    }
+
+    return;
+}
+

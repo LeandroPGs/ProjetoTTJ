@@ -1,0 +1,14 @@
+# depslib dependency file v1.0
+1795912666 source:c:\users\leandro henrique\repositório faculdade\semestre 2\laboratÓrio aed\projetottj\ttj\pilha.c
+	"Pilha.h"
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+
+1795910068 c:\users\leandro henrique\repositório faculdade\semestre 2\laboratÓrio aed\projetottj\ttj\pilha.h
+
+1795912897 source:c:\users\leandro henrique\repositório faculdade\semestre 2\laboratÓrio aed\projetottj\ttj\main.c
+	<stdio.h>
+	<stdlib.h>
+	"Pilha.h"
+
