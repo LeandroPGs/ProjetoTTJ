@@ -2,12 +2,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <windows.h>
 
 struct elemento
 {
     char cor; //Optei representar a cor da peça por meio de um char (A - Azul; B - Branco; L - Laranja; V - Vermelho)
     struct elemento * prox;
 };
+
+void Cor(int texto, int fundo) {
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+    SetConsoleTextAttribute(console, texto | (fundo << 4));
+}
 
 pilha *** criartabuleiro(int tam, int njogadores)
 {
