@@ -149,3 +149,42 @@ int empilhar(pilha * P1, pilha * P2){
     return 1;
 
 }
+
+int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
+    if(cima == NULL || baixo == NULL) 
+     return 1;
+
+    int tamanho1=0;
+    pilha aux;
+    aux=*cima;
+    while(aux!=NULL){
+        tamanho1++;
+        aux=aux->prox;
+    }
+    
+    int tamanho2=0;
+
+    aux=*baixo;
+     while(aux!=NULL){
+        tamanho2++;
+        aux=aux->prox;
+    }
+   
+    if (tamanho1 < tamanho2)[
+        printf("Jogada inválida \n");
+        return -2;
+     
+    if(jogador.opcoude != cima->cor)//tentar mecher em uma peça que não é sua
+        printf("Jogada inválida \n");
+        return -3;
+
+        aux=*cima;
+    while(aux->prox!=NULL){
+        aux=aux->prox;
+    }
+    aux->prox= baixo;
+    *baixo=*cima.
+    *cima=NULL:
+    return 2;
+
+}
