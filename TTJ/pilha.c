@@ -193,3 +193,61 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
     return 2;
 
 }
+
+int converte_cordenada(int *num, char *letra, int *novo, int tamanho){
+   if(tamanho>10){
+    printf("Tamanho inválido");
+    return -3;
+   }
+
+  ( *num)--;
+
+   if (*num < 0 || *num >= tamanho) {
+        printf("Jogada Invalida\n");
+          return -4; 
+
+   }
+  if (*letra == 'A' || *letra == 'a') 
+      *novo = 0;
+  
+  if (*letra=='B' || *letra== 'b' )
+      *novo=1;
+
+  if(*letra=='C'|| *letra = 'c')
+     *novo=2;
+
+      if(*letra=='D'|| *letra = 'd')
+     *novo=3;
+
+       if(*letra=='E'|| *letra = 'e')
+     *novo=4;
+    //------------------------------------------------------
+    if(tamanho<5)// se o tabuleiro tem so 5 casas
+    return -5;
+    //---------------------------------------------------
+     
+      if(*letra=='F'|| *letra = 'f')
+    *novo=5;
+
+    //-----------------------------------------------------
+     if (tamanho<6)// se o tabulerio tem so 6 casas
+      return -6;
+    //-------------------------------------------------
+
+
+       if(*letra=='G'|| *letra = 'g')
+     *novo=6;
+
+     //-----------------------------------------------------
+     if (*tamanho<7)// se o tabulerio tem so 7 casas
+      return -7;
+    //-------------------------------------------------
+
+
+       if(*letra=='H'|| *letra = 'h')
+     *novo=7;
+
+     return 10;
+
+
+}
