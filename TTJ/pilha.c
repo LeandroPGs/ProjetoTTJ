@@ -15,6 +15,21 @@ void Cor(int texto, int fundo) {
     SetConsoleTextAttribute(console, texto | (fundo << 4));
 }
 
+int tamanhopilha (pilha * p)//**Leandro - Retorna o tamanho da pilha
+{
+    if (p == NULL) return 0;
+
+    int tam = 0;
+    pilha aux;
+    aux = *p;
+
+    while(aux != NULL){
+        tam++;
+        aux = aux->prox;
+    }
+    return tam;
+}
+
 pilha *** criartabuleiro(int tam, int njogadores)
 {
     if(tam < 5 || tam > 10 || njogadores < 2 || njogadores > 4) //verifica se o tamanho do tabuleiro está dentro do limite permitido
@@ -99,37 +114,100 @@ void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária
         printf("ERRO AO EXIBIR TABULEIRO: PONTEIRO PARA O TABULEIRO VAZIO");
         return;
     }
-
-    switch (tam)
-    case 5:
-    char stringcab = "1  2  3  4  5 ";
-    case 6:
-    char stringcab = "1  2  3  4  5 6 ";
-    case 7:
-    char stringcab = "1  2  3  4  5 6 7 ";
-    case 8:
-    char stringcab = "1  2  3  4  5 6 7 8 ";
-    case 9:
-    char stringcab = "";
-
+    printf("   ");
+    for (int i = 0; i < tam; i++) //exibir tabuleiro
+    {
+        printf("  %d   ", i + 1);
+    }
+    putchar('\n');
 
     for (int i = 0; i < tam; i++)
     {
+        printf(" %d ", i + 1);
         for (int j = 0; j < tam; j++)
         {
 
             if(*(tabuleiro[i][j]) != NULL)
             {
-                printf("[%c] ", (*tabuleiro[i][j])->cor);
+                int tam = tamanhopilha(tabuleiro[i][j]);
+                switch((*tabuleiro[i][j])->cor) //a v b l
+                {
+                    case 'A':
+                        putchar('[');
+                        Cor(15, 1);
+                        if(tam > 1)
+                            printf(" %d ", tam);
+                        else
+                            printf(" %c ", (*tabuleiro[i][j])->cor);
+                        break;
+                    case 'V':
+                        putchar('[');
+                        Cor(15, 4);
+                        if(tam > 1)
+                            printf(" %d ", tam);
+                        else
+                            printf(" %c ", (*tabuleiro[i][j])->cor);
+                        break;
+                    case 'B':
+                        putchar('[');
+                        Cor(0, 15);
+                        if(tam > 1)
+                            printf(" %d ", tam);
+                        else
+                            printf(" %c ", (*tabuleiro[i][j])->cor);
+                        break;
+                    case 'L':
+                        putchar('[');
+                        Cor(15, 6);
+                        if(tam > 1)
+                            printf(" %d ", tam);
+                        else
+                            printf(" %c ", (*tabuleiro[i][j])->cor);
+                        break;
+                }
+                        Cor(7, 0);
+                        printf("] ");
             }
             else
             {
-                printf("[ ] ");
+                printf("[   ] ");
             }
         }
         putchar('\n');
     }
 
+    return;
+}
+
+void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy)
+{
+    if(tabuleiro == NULL) return;
+    pilha aux = (*tabuleiro[posx][posy]);
+    printf("TOPO --> ");
+    while(aux != NULL)
+    {
+        putchar('[');
+        switch(aux->cor) //a v b l
+                {
+                case 'A':
+                    Cor(15, 1);
+                    break;
+                case 'V':
+                    Cor(15, 4);
+                    break;
+                case 'B':
+                    Cor(0, 15);
+                    break;
+                case 'L':
+                    Cor(15, 6);
+                    break;
+            }
+        printf(" %c ", aux->cor);
+        Cor(7, 0);
+        if(aux->prox != NULL) printf("]->");
+        else printf("]");
+        aux = aux->prox;
+    }
     return;
 }
 
