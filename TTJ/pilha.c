@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <windows.h>
+#include <stdbool.h>
 
 struct elemento
 {
@@ -100,27 +101,7 @@ void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária
         return;
     }
 
-    switch (tam)
-    {
-    case 5:
-        char stringcab = "1  2  3  4  5 ";
-        break;
-    case 6:
-        char stringcab = "1  2  3  4  5 6 ";
-        break;
-    case 7:
-        char stringcab = "1  2  3  4  5 6 7 ";
-        break;
-    case 8:
-        char stringcab = "1  2  3  4  5 6 7 8 ";
-        break;
-    case 9:
-        char stringcab = "1  2  3  4  5 6 7 8 9 ";
-        break;
-    case 10:
-        char stringcab = "1  2  3  4  5 6 7 8 9 ";
-        break;
-    }
+
 
     printf("%s", stringcab);
 
@@ -194,11 +175,11 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
         aux=aux->prox;
     }
    
-    if (tamanho1 < tamanho2)[
+    if (tamanho1 < tamanho2)
         printf("Jogada inválida \n");
         return -2;
      
-    if(jogador.opcode != cima->cor)//tentar mecher em uma peça que não é sua
+    if(jogador.opcode != (*cima)->cor)//tentar mecher em uma peça que não é sua
         printf("Jogada inválida \n");
         return -3;
 
@@ -207,8 +188,8 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
         aux=aux->prox;
     }
     aux->prox= baixo;
-    *baixo=*cima.
-    *cima=NULL:
+    *baixo=*cima;
+    *cima=NULL;
     return 2;
 
 }
