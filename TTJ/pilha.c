@@ -100,6 +100,19 @@ void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária
         return;
     }
 
+    switch (tam)
+    case 5:
+    char stringcab = "1  2  3  4  5 ";
+    case 6:
+    char stringcab = "1  2  3  4  5 6 ";
+    case 7:
+    char stringcab = "1  2  3  4  5 6 7 ";
+    case 8:
+    char stringcab = "1  2  3  4  5 6 7 8 ";
+    case 9:
+    char stringcab = "";
+
+
     for (int i = 0; i < tam; i++)
     {
         for (int j = 0; j < tam; j++)
