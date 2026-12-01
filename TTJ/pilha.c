@@ -162,9 +162,8 @@ int empilhar(pilha * P1, pilha * P2){
     return 1;
 
 }
-
 int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
-    if(cima == NULL || baixo == NULL) 
+    if(cima == NULL || baixo == NULL)
      return 1;
 
     int tamanho1=0;
@@ -174,7 +173,7 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
         tamanho1++;
         aux=aux->prox;
     }
-    
+
     int tamanho2=0;
 
     aux=*baixo;
@@ -182,31 +181,28 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
         tamanho2++;
         aux=aux->prox;
     }
-   
-    if (tamanho1 < tamanho2)
+
+    if (tamanho1 < tamanho2){
         printf("Jogada inválida \n");
-        return -2;
-     
-    if(jogador.opcoude != (*cima)>cor)//tentar mecher em uma peça que não é sua
+        return -2;}
+
+    if(jogador.opcode != (*cima)->cor) {//tentar mecher em uma peça que não é sua
         printf("Jogada inválida \n");
-        return -3;
+        return -3;}
 
         aux=*cima;
     while(aux->prox!=NULL){
         aux=aux->prox;
     }
-    aux->prox= baixo;
-    *baixo=*cima.
-    *cima=NULL:
+    aux->prox= *baixo;
+    *baixo=*cima;
+    *cima=NULL;
     return 2;
 
 }
 
-int converte_cordenada(int *num, char *letra, int *nov, int tamanho){
-    if(jogada==5){
-        printf("Não pode ficar paraddo\n");
-        return -3;
-    }
+int converte_cordenada(int *num, char *letra, int *novo, int tamanho){
+
    if(tamanho>10){
     printf("Tamanho inválido");
     return -3;
@@ -216,12 +212,12 @@ int converte_cordenada(int *num, char *letra, int *nov, int tamanho){
 
    if (*num < 0 || *num >= tamanho) {
         printf("Jogada Invalida\n");
-          return -4; 
+          return -4;
 
    }
-  if (*letra == 'A' || *letra == 'a') 
+  if (*letra == 'A' || *letra == 'a')
       *novo = 0;
-  
+
   if (*letra=='B' || *letra== 'b' )
       *novo=1;
 
@@ -237,7 +233,7 @@ int converte_cordenada(int *num, char *letra, int *nov, int tamanho){
     if(tamanho<5)// se o tabuleiro tem so 5 casas
     return -5;
     //---------------------------------------------------
-     
+
       if(*letra=='F'|| *letra == 'f')
     *novo=5;
 
@@ -256,20 +252,25 @@ int converte_cordenada(int *num, char *letra, int *nov, int tamanho){
     //-------------------------------------------------
 
 
-       if(letra=='H'|| *letra == 'h')
+       if(*letra=='H'|| *letra == 'h')
      *novo=7;
 
      return 10;
 
 
 }
-int jogada_valida(pilha jogador1 int i, int j,int jogada, int tamanho, pilha***matriz){
-    
+int jogada_valida(pilha jogador1 ,int i, int j,int jogada, int tamanho, pilha***matriz){
+
+  if(jogada==5){
+        printf("Não pode ficar paraddo\n");
+        return -3;
+    }
+
 if(i>tamanho|| j>tamanho){
     printf("fora dos limites do tabulerio\n");
     return -8;
 }
- 
+
 if(jogada <=0 || jogada > 9){
 printf("Posição inválida\n");
 return -8;}
@@ -280,7 +281,7 @@ if(j==0) { //coluna =0 encosta pelo menos na esquerda da parede
     return -9;
 }
 
-}  
+}
 
 if(j==tamanho){// to na ultima coluna
     if(jogada==9||jogada==6||jogada==3){
@@ -298,7 +299,7 @@ if(i==0){// to no teto
     }
 }
 
-if(i==tamnaho){//to no chão
+if(i==tamanho){//to no chão
      if(jogada==1||jogada==2||jogada==3){
         printf("Jogada inválida, não é possiel mover para baixo");
         return -12;
@@ -355,7 +356,7 @@ if(jogada==7){
 if(jogada==8){
     if(*matriz[i-1][j]==NULL){
         printf("Jogada inválida,Casa vazia\n");
-        return -16
+        return -16;
     }
 }
 
@@ -365,9 +366,9 @@ if(jogada==8){
 if(jogada==9){
     if(*matriz[i-1][j+1]==NULL){
         printf("Jogada inválida,Casa vazia\n");
-        return -17
+        return -17;
     }
 }
 
-
+return 13;
 }
