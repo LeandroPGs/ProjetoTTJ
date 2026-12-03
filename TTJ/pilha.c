@@ -4,6 +4,8 @@
 #include <time.h>
 #include <windows.h>
 #include <stdbool.h>
+#include <unistd.h>
+
 struct elemento
 {
     char cor; //Optei representar a cor da peça por meio de um char (A - Azul; B - Branco; L - Laranja; V - Vermelho)
@@ -180,6 +182,143 @@ void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária
     return;
 }
 
+void imprimirpecacolorida (pilha * p)
+{
+    if (p == NULL) return;
+    switch((*p)->cor)
+                {
+                    case 'A':
+                        putchar('[');
+                        Cor(15, 1);
+                        printf(" %c ", (*p)->cor);
+                        break;
+                    case 'V':
+                        putchar('[');
+                        Cor(15, 4);
+                        printf(" %c ", (*p)->cor);
+                        break;
+                    case 'B':
+                        putchar('[');
+                        Cor(0, 15);
+                        printf(" %c ", (*p)->cor);
+                        break;
+                    case 'L':
+                        putchar('[');
+                        Cor(15, 6);
+                        printf(" %c ", (*p)->cor);
+                        break;
+                }
+                        Cor(7, 0);
+                        printf("]");
+            return;
+}
+
+void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam)
+{
+    pilha j1 = NULL;
+    pilha j2 = NULL;
+    pilha j3 = NULL;
+    pilha j4 = NULL;
+
+    for (int i = 0; i < tam; i++)
+    {
+        for (int j = 0; j < tam; j++)
+        {
+            if((*tabuleiro[i][j]) != NULL)
+            {
+                switch ((*tabuleiro[i][j])->cor)
+                {
+                    case 'A':
+                        empilhar(tabuleiro[i][j], &j1);
+                        break;
+                    case 'V':
+                        empilhar(tabuleiro[i][j], &j2);
+                        break;
+                    case 'B':
+                        empilhar(tabuleiro[i][j], &j3);
+                        break;
+                    case 'L':
+                        empilhar(tabuleiro[i][j], &j4);
+                        break;
+                }
+            }
+        }
+    }
+
+        int t1 = tamanhopilha(&j1);
+        int t2 = tamanhopilha(&j2);
+        int t3 = tamanhopilha(&j3);
+        int t4 = tamanhopilha(&j4);
+
+        int tammaior, tam1, tam2, tam3;
+
+        if(t1 >= t2 && t1 >= t3 && t1 >= t4)
+        {
+            tammaior = t1;
+        }
+        else if (t2 >= t1 && t2 >= t3 && t2 >= t4)
+        {
+            tammaior = t2;
+        }
+        else if (t3 >= t1 && t3 >= t2 && t3 >= t4)
+        {
+            tammaior = t3;
+        }
+        else
+        {
+            tammaior = t4;
+        }
+
+        while (tammaior > 0)
+        {
+            if(tammaior == t1)
+            {
+                imprimirpecacolorida(&j1);
+                j1 = j1->prox;
+                t1--;
+            }
+            else printf("     ");
+
+            printf("  ");
+
+            if(tammaior == t2)
+            {
+                imprimirpecacolorida(&j2);
+                j2 = j2->prox;
+                t2--;
+            }
+            else printf("     ");
+
+            printf("  ");
+
+            if(tammaior == t3)
+            {
+                imprimirpecacolorida(&j3);
+                j3 = j3->prox;
+                t3--;
+            }
+            else printf("     ");
+
+            printf("  ");
+
+            if(tammaior == t4)
+            {
+                imprimirpecacolorida(&j4);
+                j4 = j4->prox;
+                t4--;
+            }
+            else printf("     ");
+
+            printf("  ");
+            putchar('\n');
+            usleep(95000);
+            tammaior--;
+        }
+        printf("  J      J      J      J\n  1      2      3      4 ");
+        return;
+
+}
+
 void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy)
 {
     if(tabuleiro == NULL) return;
@@ -212,35 +351,20 @@ void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy)
     return;
 }
 
-int empilhar(pilha * P1, pilha * P2){
+int empilhar(pilha *P1, pilha *P2) {
+    if (P1 == NULL || P2 == NULL || *P1 == NULL) return -1;
 
-    if(P1 == NULL || P2 == NULL) return -1;
-
-    pilha * aux;
-    pilha P1INVERTIDA = NULL;
-    aux = &P1INVERTIDA;
-
-    while ((*P1) != NULL)
-    {
-        *aux = (*P1);
-        (*aux)->prox = NULL;
-        aux = &(*aux)->prox;
-        (*P1) = (*P1)->prox;
+    pilha aux = *P1;
+    while (aux->prox != NULL) {
+        aux = aux->prox;
     }
 
-    pilha prox;
-
-    while (P1INVERTIDA != NULL)
-    {
-        prox = P1INVERTIDA->prox;
-        P1INVERTIDA->prox = (*P2);
-        (*P2) = P1INVERTIDA;
-        P1INVERTIDA = prox;
-    }
+    aux->prox = *P2;
+    *P2 = *P1;
 
     return 1;
-
 }
+
 int empilhar_no_tabulerio(pilha* cima , pilha *baixo){
     if(cima == NULL || baixo == NULL)
      return 1;

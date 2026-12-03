@@ -48,6 +48,7 @@ do{
         printf("\nparar?\n");
 scanf("%d",&parar);
     }while(parar!=0);
+    exibirpilhafinal(tabuleiro, njogadores, tamtb);
    /*/ exibirtabuleiroepilhaatual(tabuleiro, 2, 2);
     putchar('\n');
     empilhar(tabuleiro[1][1], tabuleiro[2][2]);
