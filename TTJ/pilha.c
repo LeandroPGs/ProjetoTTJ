@@ -240,7 +240,10 @@ int empilhar(pilha * P1, pilha * P2){
     return 1;
 
 }
+
+
 int empilhar_no_tabulerio(pilha* cima , pilha *baixo){
+
     if(cima == NULL || baixo == NULL)
      return 1;
 
@@ -334,6 +337,16 @@ int converte_cordenada(int *num, char *letra, int *novo, int tamanho){
 
 
 }
+int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador)
+{
+    if (matriz == NULL || *matriz[i][j] == NULL)
+        return -21;   // casa vazia
+
+    if ((*matriz[i][j])->cor == jogador.opcode){
+       return 13;
+    }
+}
+
 int jogada_valida(int i, int j,int jogada, int tamanho, pilha***matriz){
 
   if(jogada==5){
@@ -480,3 +493,11 @@ else {
 }
 
 }
+
+
+
+
+
+
+
+

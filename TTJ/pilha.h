@@ -17,3 +17,5 @@ int converte_cordenada(int* num, char* letra,int *novo, int tamanho);//r
 int jogada_valida(int i, int j,int jogada, int tamanho, pilha***matriz);//r
 void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy);
 int movimento(int linha , int coluna , int destino ,pilha ***matriz, int tamanho);
+
+char cor_do_topo(pilha ***matriz, int i, int j);
