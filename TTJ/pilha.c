@@ -240,7 +240,7 @@ int empilhar(pilha * P1, pilha * P2){
     return 1;
 
 }
-int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
+int empilhar_no_tabulerio(pilha* cima , pilha *baixo){
     if(cima == NULL || baixo == NULL)
      return 1;
 
@@ -264,9 +264,6 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador){
         printf("Jogada inválida \n");
         return -2;}
 
-    if(jogador.opcode != (*cima)->cor) {//tentar mecher em uma peça que não é sua
-        printf("Jogada inválida \n");
-        return -3;}
 
         aux=*cima;
     while(aux->prox!=NULL){
@@ -337,7 +334,7 @@ int converte_cordenada(int *num, char *letra, int *novo, int tamanho){
 
 
 }
-int jogada_valida(pilha jogador1 ,int i, int j,int jogada, int tamanho, pilha***matriz){
+int jogada_valida(int i, int j,int jogada, int tamanho, pilha***matriz){
 
   if(jogada==5){
         printf("Não pode ficar paraddo\n");
@@ -387,7 +384,7 @@ if(i==tamanho){//to no chão
 //-------------------------------------------
 if(jogada==1 && *matriz[i-1][j-1]==NULL){
        printf("Jogada inválida,Casa vazia\n");
-        return -13;
+        return -19;
 }
 
 //-----------------------------------------
@@ -449,4 +446,37 @@ if(jogada==9){
 }
 
 return 13;
+}
+int movimento(int linha, int coluna, int destino, pilha ***matriz, int tamanho){
+    int r = jogada_valida(linha, coluna, destino, tamanho, matriz);
+    if (r != 13)
+        return r;
+else {
+    if (destino == 1)
+        empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna-1]);
+
+    if (destino == 2)
+        empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna]);
+
+    if (destino == 3)
+      empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna+1]);
+
+    if (destino == 4)
+        empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna-1]);
+
+    if (destino == 6)
+       empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna+1]);
+
+    if (destino == 7)
+    empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna-1]);
+
+    if (destino == 8)
+       empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna]);
+
+    if (destino == 9)
+     empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna+1]);
+
+    return 13;
+}
+
 }

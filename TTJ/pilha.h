@@ -15,3 +15,4 @@ int empilhar_no_tabulerio(pilha* cima , pilha *baixo, usuario jogador);//r
 int converte_cordenada(int* num, char* letra,int *novo, int tamanho);//r
 int jogada_valida(pilha jogador1 ,int i, int j,int jogada, int tamanho, pilha***matriz);//r
 void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy);
+int movimento(int linha , int coluna , int destino);
