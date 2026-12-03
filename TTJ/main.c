@@ -34,14 +34,14 @@ int main() //testes das funções criadas
     if(a!=13)
         printf("\nEssa peça não é sua\n");
     }while(a!=13); //ate ter uma cordenada correta
-
+do{
      printf("informe direção\n");
      scanf("%d",&jogada);
      a=jogada_valida( cordenada1,  cordenada2,jogada,  tamtb, tabuleiro);
      if(a!=13){
-        printf("ERRO");
-
+        printf("ERRO NA JOGADA\n");
      }
+     }while(a!=13);
 
  movimento( cordenada1,cordenada2, jogada,tabuleiro,tamtb);
   exibirtabuleiro(tabuleiro, tamtb);
