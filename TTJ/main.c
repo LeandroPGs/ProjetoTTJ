@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "pilha.h"
+#include "Pilha.h"
 #include <stdbool.h>
-#include "pilha.c"
+#include <locale.h>
 
 
 int main() //testes das funções criadas
-{
+{ setlocale(LC_ALL, "");
     pilha *** tabuleiro;
 
     usuario teste;
@@ -24,15 +24,23 @@ int main() //testes das funções criadas
     int parar=1,cordenada1,cordenada2,jogada,a;
     char cha;
     do{
-        printf("\nDigite uma letra e um numero\n");
-        scanf("%c %d",&cha,&cordenada1);
+            do{
+        printf("\nDigite uma letra\n");
+        scanf(" %c",&cha);
+        printf(" e um numero\n");
+          scanf("%d",&cordenada1);
      converte_cordenada( &cordenada1,&cha,&cordenada2,tamtb);
+    a=cor_do_topo(tabuleiro,  cordenada1,  cordenada2, jogador1);
+    if(a!=13)
+        printf("\nEssa peça não é sua\n");
+    }while(a!=13); //ate ter uma cordenada correta
+
      printf("informe direção\n");
      scanf("%d",&jogada);
      a=jogada_valida( cordenada1,  cordenada2,jogada,  tamtb, tabuleiro);
      if(a!=13){
         printf("ERRO");
-        continue;
+
      }
 
  movimento( cordenada1,cordenada2, jogada,tabuleiro,tamtb);

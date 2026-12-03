@@ -1,4 +1,4 @@
-#include "pilha.h"
+#include "Pilha.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -109,15 +109,16 @@ pilha *** criartabuleiro(int tam, int njogadores)
 
 void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
 {
+   int letra=64+tam;
     if(tabuleiro == NULL)
     {
         printf("ERRO AO EXIBIR TABULEIRO: PONTEIRO PARA O TABULEIRO VAZIO");
         return;
     }
     printf("   ");
-    for (int i = 0; i < tam; i++) //exibir tabuleiro
+    for (int i = 64; i < letra; i++) //exibir tabuleiro
     {
-        printf("  %d   ", i + 1);
+        printf("  %c   ", i + 1);
     }
     putchar('\n');
 
@@ -240,10 +241,7 @@ int empilhar(pilha * P1, pilha * P2){
     return 1;
 
 }
-
-
 int empilhar_no_tabulerio(pilha* cima , pilha *baixo){
-
     if(cima == NULL || baixo == NULL)
      return 1;
 
@@ -337,16 +335,6 @@ int converte_cordenada(int *num, char *letra, int *novo, int tamanho){
 
 
 }
-int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador)
-{
-    if (matriz == NULL || *matriz[i][j] == NULL)
-        return -21;   // casa vazia
-
-    if ((*matriz[i][j])->cor == jogador.opcode){
-       return 13;
-    }
-}
-
 int jogada_valida(int i, int j,int jogada, int tamanho, pilha***matriz){
 
   if(jogada==5){
@@ -492,12 +480,16 @@ else {
     return 13;
 }
 
+
 }
+int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador)
+{
+    if (matriz == NULL || matriz[i][j] == NULL)
+        return -21;   // casa vazia
 
+    if ((*matriz[i][j])->cor == jogador.opcode)
+        return 13;    // peça é do jogador
+else{
 
-
-
-
-
-
-
+    return -20;       // peça é de outro jogador
+}}
