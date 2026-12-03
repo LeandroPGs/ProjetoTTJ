@@ -1,9 +1,9 @@
-#include "Pilha.h"
+#include "pilha.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include <windows.h>
-
+#include <stdbool.h>
 struct elemento
 {
     char cor; //Optei representar a cor da peça por meio de um char (A - Azul; B - Branco; L - Laranja; V - Vermelho)
