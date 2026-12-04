@@ -182,7 +182,7 @@ void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária
     return;
 }
 
-void imprimirpecacolorida (pilha * p)
+void imprimirpecacolorida (pilha * p) //**Leandro
 {
     if (p == NULL) return;
     switch((*p)->cor)
@@ -249,65 +249,101 @@ void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam)
         int t2 = tamanhopilha(&j2);
         int t3 = tamanhopilha(&j3);
         int t4 = tamanhopilha(&j4);
+        int count1 = t1;
+        int count2 = t2;
+        int count3 = t3;
+        int count4 = t4;
 
-        int tammaior, tam1, tam2, tam3;
+        int tammaior, vencedor;
 
         if(t1 >= t2 && t1 >= t3 && t1 >= t4)
         {
             tammaior = t1;
+            vencedor = 1;
+
         }
         else if (t2 >= t1 && t2 >= t3 && t2 >= t4)
         {
             tammaior = t2;
+            vencedor = 2;
         }
         else if (t3 >= t1 && t3 >= t2 && t3 >= t4)
         {
             tammaior = t3;
+            vencedor = 3;
         }
         else
         {
             tammaior = t4;
+            vencedor = 4;
         }
+
+        int meiotam = (tammaior / 2) + 1;
 
         while (tammaior > 0)
         {
-            if(tammaior == t1)
+            if(tammaior == count1)
             {
                 imprimirpecacolorida(&j1);
                 j1 = j1->prox;
-                t1--;
+                count1--;
             }
             else printf("     ");
 
             printf("  ");
 
-            if(tammaior == t2)
+            if(tammaior == count2)
             {
                 imprimirpecacolorida(&j2);
                 j2 = j2->prox;
-                t2--;
+                count2--;
             }
             else printf("     ");
 
             printf("  ");
 
-            if(tammaior == t3)
+            if(tammaior == count3)
             {
                 imprimirpecacolorida(&j3);
                 j3 = j3->prox;
-                t3--;
+                count3--;
             }
             else printf("     ");
 
             printf("  ");
 
-            if(tammaior == t4)
+            if(tammaior == count4)
             {
                 imprimirpecacolorida(&j4);
                 j4 = j4->prox;
-                t4--;
+                count4--;
             }
             else printf("     ");
+
+            if(tammaior == meiotam + 2)
+            {
+                printf("     PLACAR DE PONTOS");
+            }
+            if(tammaior == meiotam)
+            {
+                printf("     JOGADOR 1: %d", t1);
+            }
+            else if(tammaior == meiotam - 1)
+            {
+                printf("     JOGADOR 2: %d", t2);
+            }
+            else if(tammaior == meiotam - 2)
+            {
+                printf("     JOGADOR 3: %d", t3);
+            }
+            else if(tammaior == meiotam - 3)
+            {
+                printf("     JOGADOR 4: %d", t4);
+            }
+            else if(tammaior == meiotam - 5)
+            {
+                printf("     JOGADOR %d VENCEU, PARABÉNS!", vencedor);
+            }
 
             printf("  ");
             putchar('\n');

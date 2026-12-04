@@ -6,7 +6,8 @@
 
 
 int main() //testes das funções criadas
-{ setlocale(LC_ALL, "");
+{ 
+    setlocale(LC_ALL, "pt_BR.UTF-8")
     pilha *** tabuleiro;
 
     usuario teste;
@@ -35,6 +36,9 @@ int main() //testes das funções criadas
         printf("\nEssa peça não é sua\n");
     }while(a!=13); //ate ter uma cordenada correta
 do{
+    printf("\n");
+    exibirtabuleiroepilhaatual(tabuleiro, cordenada1, cordenada2);
+    printf("\n");
      printf("informe direção\n");
      scanf("%d",&jogada);
      a=jogada_valida( cordenada1,  cordenada2,jogada,  tamtb, tabuleiro);
