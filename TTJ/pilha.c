@@ -507,7 +507,7 @@ if(i>tamanho|| j>tamanho){
     return -8;
 }
 
-if(jogada <=0 || jogada > 9){
+if(jogada <=0 || jogada => 9){
 printf("Posição inválida\n");
 return -8;}
 
@@ -612,36 +612,62 @@ int movimento(int linha, int coluna, int destino, pilha ***matriz, int tamanho){
     int r = jogada_valida(linha, coluna, destino, tamanho, matriz);
     if (r != 13)
         return r;
-else {
-    if (destino == 1)
-        empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna-1]);
 
-    if (destino == 2)
-        empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna]);
+    int origem, dest;
+    origem = tamp(matriz[linha][coluna]);      // tamanhopilha recebe a casa (sem *)
 
-    if (destino == 3)
-      empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna+1]);
+    if (destino == 1){
+        dest = tamp(*matriz[linha+1][coluna-1]);       // tamp recebe o topo (com *)
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna-1]);
+        return -2;
+    }
+    if (destino == 2){
+        dest = tamp(*matriz[linha+1][coluna]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna]);
+        return -2;
+    }
+    if (destino == 3){
+        dest = tamp(*matriz[linha+1][coluna+1]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna+1]);
+        return -2;
+    }
+    if (destino == 4){
+        dest = tamp(*matriz[linha][coluna-1]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna-1]);
+        return -2;
+    }
+    if (destino == 6){
+        dest = tamp(*matriz[linha][coluna+1]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna+1]);
+        return -2;
+    }
+    if (destino == 7){
+        dest = tamp(*matriz[linha-1][coluna-1]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna-1]);
+        return -2;
+    }
+    if (destino == 8){
+        dest = tamp(*matriz[linha-1][coluna]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna]);
+        return -2;
+    }
+    if (destino == 9){
+        dest = tamp(*matriz[linha-1][coluna+1]);
+        if (origem >= dest)
+            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna+1]);
+        return -2;
+    }
 
-    if (destino == 4)
-        empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna-1]);
-
-    if (destino == 6)
-       empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna+1]);
-
-    if (destino == 7)
-    empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna-1]);
-
-    if (destino == 8)
-       empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna]);
-
-    if (destino == 9)
-     empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna+1]);
-
-    return 13;
+    return -1;   // não deveria chegar aqui (jogada_valida já barra 5 e fora de 1 a 9)
 }
 
-
-}
 int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador)
 {
     if (matriz == NULL || matriz[i][j] == NULL)
@@ -653,3 +679,18 @@ else{
 
     return -20;       // peça é de outro jogador
 }}
+
+int tamp (pilha p){
+    if(p==NULL){
+        printf("\n ERRO FATAL\n");
+    return 0;    }
+pilha aux;
+aux =p;
+int tam=0;
+while(aux!=NULL){
+    aux=aux->prox;
+    tam++;
+}
+return tam;
+
+}
