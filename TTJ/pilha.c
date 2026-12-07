@@ -610,52 +610,52 @@ return 13;
 }
 int movimento(int linha, int coluna, int destino, pilha ***matriz, int tamanho){
     int r = jogada_valida(linha, coluna, destino, tamanho, matriz);
-    if (r != 13)
-        return r;
+     if (r != 13)
+   return r;
 
     int origem, dest;
-    origem = tamp(matriz[linha][coluna]);      // tamanhopilha recebe a casa (sem *)
+  origem = tamp(matriz[linha][coluna]);      // tamanhopilha recebe a casa (sem *)
 
-    if (destino == 1){
-        dest = tamp(*matriz[linha+1][coluna-1]);       // tamp recebe o topo (com *)
-        if (origem >= dest)
-            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna-1]);
+     if (destino == 1){
+     dest = tamp(*matriz[linha+1][coluna-1]);       // tamp recebe o topo (com *)
+    if (origem >= dest)
+            return  empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna-1]);
         return -2;
     }
-    if (destino == 2){
+    if (destino == 2)    {
         dest = tamp(*matriz[linha+1][coluna]);
         if (origem >= dest)
-            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna]);
+               return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna]);
         return -2;
     }
     if (destino == 3){
         dest = tamp(*matriz[linha+1][coluna+1]);
         if (origem >= dest)
             return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna+1]);
-        return -2;
+    return -2;
     }
     if (destino == 4){
         dest = tamp(*matriz[linha][coluna-1]);
-        if (origem >= dest)
-            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna-1]);
+         if (origem >= dest)
+       return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna-1]);
         return -2;
     }
     if (destino == 6){
-        dest = tamp(*matriz[linha][coluna+1]);
+    dest = tamp(*matriz[linha][coluna+1]);
         if (origem >= dest)
-            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna+1]);
+             return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna+1]);
         return -2;
     }
     if (destino == 7){
         dest = tamp(*matriz[linha-1][coluna-1]);
         if (origem >= dest)
-            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna-1]);
+           return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna-1]);
         return -2;
     }
     if (destino == 8){
         dest = tamp(*matriz[linha-1][coluna]);
-        if (origem >= dest)
-            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna]);
+         if (origem >= dest)
+             return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna]);
         return -2;
     }
     if (destino == 9){

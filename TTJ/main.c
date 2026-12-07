@@ -14,14 +14,44 @@ int main() //testes das funções criadas
     teste.opcode = 0;
     teste.status = 1;
 
-    int njogadores = 4;
+    int njogadores;
     int tamtb = 7;
-
+    //------------------numero de jogadores ncompletos , vai dar erro se for != int----------------------
+    do{
+    printf("\n-------------- INFORME O NÚMERO DE JOGADORES---------------------"\n);
+    scanf("%d",&njogadores);
+    if(njogadores<2||njogadores>5)
+    printf("\n------ERRO--------\n a quantidade de jogadores deve ser maior que 1, menor que 6)")
+    }while(njogadores<2 || njogadores>5);
+//-----------criar tabuleiro---------------------
    tabuleiro = criartabuleiro(tamtb, njogadores);
     exibirtabuleiro(tabuleiro, tamtb);
+    //-------------------------------------
     struct usuario jogador1;
     jogador1.status=true;
     jogador1.opcode='V';
+    //-------------------------------------
+   
+    struct usuario jogador2;
+    jogador2.status=true;
+    jogador2.opcode='V';
+     
+    //-------------------------------------
+    if(njogadores>=3){
+    struct usuario jogador3;
+    jogador3.status=false;
+     if(njogadores>=3){
+    jogador3.status=true;}
+    jogador3.opcode='V';
+    //------------------------------
+
+    struct usuario jogador4;
+    jogador4.status=false;
+    if(njogadores==4){
+       jogador3.status=true;}
+    jogador3.opcode='V';
+    //------------------------------
+    
     int parar=1,cordenada1,cordenada2,jogada,a;
     char cha;
     do{
