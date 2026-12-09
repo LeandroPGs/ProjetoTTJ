@@ -34,22 +34,19 @@ int main() //testes das funções criadas
    
     struct usuario jogador2;
     jogador2.status=true;
-    jogador2.opcode='V';
+    jogador2.opcode='B';
      
     //-------------------------------------
-    if(njogadores>=3){
-    struct usuario jogador3;
-    jogador3.status=false;
      if(njogadores>=3){
     jogador3.status=true;}
-    jogador3.opcode='V';
+    jogador3.opcode='R';
     //------------------------------
 
     struct usuario jogador4;
     jogador4.status=false;
     if(njogadores==4){
        jogador3.status=true;}
-    jogador3.opcode='V';
+    jogador3.opcode='A';
     //------------------------------
     
     int parar=1,cordenada1,cordenada2,jogada,a;

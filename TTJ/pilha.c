@@ -403,7 +403,7 @@ int empilhar(pilha *P1, pilha *P2) {
 
 int empilhar_no_tabulerio(pilha* cima , pilha *baixo){
     if(cima == NULL || baixo == NULL)
-     return 1;
+     return -1;
 
     int tamanho1=0;
     pilha aux;
@@ -614,52 +614,52 @@ int movimento(int linha, int coluna, int destino, pilha ***matriz, int tamanho){
    return r;
 
     int origem, dest;
-  origem = tamp(matriz[linha][coluna]);      // tamanhopilha recebe a casa (sem *)
+  origem = tamp(&matriz[linha][coluna]);      // 
 
      if (destino == 1){
-     dest = tamp(*matriz[linha+1][coluna-1]);       // tamp recebe o topo (com *)
+     dest = tamp(&matriz[linha+1][coluna-1]);       //
     if (origem >= dest)
             return  empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna-1]);
         return -2;
     }
     if (destino == 2)    {
-        dest = tamp(*matriz[linha+1][coluna]);
+        dest = tamp(&matriz[linha+1][coluna]);
         if (origem >= dest)
                return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna]);
         return -2;
     }
     if (destino == 3){
-        dest = tamp(*matriz[linha+1][coluna+1]);
+        dest = tamp(&matriz[linha+1][coluna+1]);
         if (origem >= dest)
             return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha+1][coluna+1]);
     return -2;
     }
     if (destino == 4){
-        dest = tamp(*matriz[linha][coluna-1]);
+        dest = tamp(&matriz[linha][coluna-1]);
          if (origem >= dest)
        return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna-1]);
         return -2;
     }
     if (destino == 6){
-    dest = tamp(*matriz[linha][coluna+1]);
+    dest = tamp(&matriz[linha][coluna+1]);
         if (origem >= dest)
              return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha][coluna+1]);
         return -2;
     }
     if (destino == 7){
-        dest = tamp(*matriz[linha-1][coluna-1]);
+        dest = tamp(&matriz[linha-1][coluna-1]);
         if (origem >= dest)
            return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna-1]);
         return -2;
     }
     if (destino == 8){
-        dest = tamp(*matriz[linha-1][coluna]);
+        dest = tamp(&matriz[linha-1][coluna]);
          if (origem >= dest)
              return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna]);
         return -2;
     }
     if (destino == 9){
-        dest = tamp(*matriz[linha-1][coluna+1]);
+        dest = tamp(&matriz[linha-1][coluna+1]);
         if (origem >= dest)
             return empilhar_no_tabulerio(matriz[linha][coluna], matriz[linha-1][coluna+1]);
         return -2;
@@ -670,9 +670,10 @@ int movimento(int linha, int coluna, int destino, pilha ***matriz, int tamanho){
 
 int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador)
 {
-    if (matriz == NULL || matriz[i][j] == NULL)
+    if (matriz == NULL || matriz[i][j] == NULL){
+        printf("\n casa vazia\n");
         return -21;   // casa vazia
-
+}
     if ((*matriz[i][j])->cor == jogador.opcode)
         return 13;    // peça é do jogador
 else{

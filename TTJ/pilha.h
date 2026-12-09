@@ -19,5 +19,5 @@ void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy);
 int movimento(int linha , int coluna , int destino ,pilha ***matriz, int tamanho);
 int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador);
 void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam);
-int tamp (pilha p);
+int tamp (pilha *p);//r
 int tamanhopilha (pilha * p);//**Leandr
