@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <locale.h>
 
+teste
 
 int main() //testes das funções criadas
 {
