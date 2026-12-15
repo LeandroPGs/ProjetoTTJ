@@ -495,6 +495,7 @@ int converte_cordenada(int *num, char *letra, int *novo, int tamanho){
 
 
 }
+
 int jogada_valida(int i, int j,int jogada, int tamanho, pilha***matriz){
 
   if(jogada==5){
