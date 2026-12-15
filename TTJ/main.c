@@ -6,8 +6,8 @@
 
 
 int main() //testes das funções criadas
-{ 
-    setlocale(LC_ALL, "pt_BR.UTF-8")
+{
+    setlocale(LC_ALL, "pt_BR.UTF-8");
     pilha *** tabuleiro;
 
     usuario teste;
@@ -18,11 +18,11 @@ int main() //testes das funções criadas
     int tamtb = 7;
     //------------------numero de jogadores ncompletos , vai dar erro se for != int----------------------
     do{
-    printf("\n-------------- INFORME O NÚMERO DE JOGADORES---------------------"\n);
+    printf("\n-------------- INFORME O NÚMERO DE JOGADORES---------------------\n");
     scanf("%d",&njogadores);
     if(njogadores<2||njogadores>5)
-    printf("\n------ERRO--------\n a quantidade de jogadores deve ser maior que 1, menor que 6)")
-    }while(njogadores<2 || njogadores>5);
+    printf("\n------ERRO--------\n a quantidade de jogadores deve ser maior que 1, menor que 6)");
+    }while(njogadores < 2 || njogadores>5);
 //-----------criar tabuleiro---------------------
    tabuleiro = criartabuleiro(tamtb, njogadores);
     exibirtabuleiro(tabuleiro, tamtb);
@@ -31,24 +31,25 @@ int main() //testes das funções criadas
     jogador1.status=true;
     jogador1.opcode='V';
     //-------------------------------------
-   
+
     struct usuario jogador2;
     jogador2.status=true;
     jogador2.opcode='B';
-     
+
     //-------------------------------------
+    struct usuario jogador3;
+    jogador3.status=false;
      if(njogadores>=3){
     jogador3.status=true;}
     jogador3.opcode='R';
     //------------------------------
-
     struct usuario jogador4;
     jogador4.status=false;
     if(njogadores==4){
-       jogador3.status=true;}
-    jogador3.opcode='A';
+    jogador4.status=true;}
+    jogador4.opcode='A';
     //------------------------------
-    
+
     int parar=1,cordenada1,cordenada2,jogada,a;
     char cha;
     do{

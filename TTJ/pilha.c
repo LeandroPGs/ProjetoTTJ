@@ -507,7 +507,7 @@ if(i>tamanho|| j>tamanho){
     return -8;
 }
 
-if(jogada <=0 || jogada => 9){
+if(jogada <=0 || jogada >= 9){
 printf("Posição inválida\n");
 return -8;}
 
@@ -614,7 +614,7 @@ int movimento(int linha, int coluna, int destino, pilha ***matriz, int tamanho){
    return r;
 
     int origem, dest;
-  origem = tamp(&matriz[linha][coluna]);      // 
+  origem = tamp(&matriz[linha][coluna]);      //
 
      if (destino == 1){
      dest = tamp(&matriz[linha+1][coluna-1]);       //
@@ -681,7 +681,7 @@ else{
     return -20;       // peça é de outro jogador
 }}
 
-int tamp (pilha p){
+int tamp (pilha * p){
     if(p==NULL){
         printf("\n ERRO FATAL\n");
     return 0;    }
