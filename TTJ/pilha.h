@@ -21,4 +21,4 @@ int cor_do_topo(pilha ***matriz, int i, int j, usuario jogador);
 void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam);
 int tamp (pilha *p);//r
 int tamanhopilha (pilha * p);//**Leandr
-varre_matriz(pilha *** matriz, int tam, usuario *p1);//rr
+int varre_matriz(pilha *** matriz, int tam, usuario *p1);//rr

@@ -253,6 +253,7 @@ void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam)
         int count2 = t2;
         int count3 = t3;
         int count4 = t4;
+        bool empate = 0;
 
         int tammaior, vencedor;
 
@@ -260,22 +261,26 @@ void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam)
         {
             tammaior = t1;
             vencedor = 1;
+            if(tammaior == t2 || tammaior == t3 || tammaior == t4) empate = 1;
 
         }
         else if (t2 >= t1 && t2 >= t3 && t2 >= t4)
         {
             tammaior = t2;
             vencedor = 2;
+            if(tammaior == t1 || tammaior == t3 || tammaior == t4) empate = 1;
         }
         else if (t3 >= t1 && t3 >= t2 && t3 >= t4)
         {
             tammaior = t3;
             vencedor = 3;
+            if(tammaior == t1 || tammaior == t2 || tammaior == t4) empate = 1;
         }
         else
         {
             tammaior = t4;
             vencedor = 4;
+            if(tammaior == t1 || tammaior == t2 || tammaior == t3) empate = 1;
         }
 
         int meiotam = (tammaior / 2) + 1;
@@ -342,7 +347,10 @@ void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam)
             }
             else if(tammaior == meiotam - 5)
             {
-                printf("     JOGADOR %d VENCEU, PARABÉNS!", vencedor);
+                if(empate == 0)
+                    printf("     JOGADOR %d VENCEU, PARABÉNS!", vencedor);
+                else
+                    printf("     EMPATE!");
             }
 
             printf("  ");
@@ -353,38 +361,6 @@ void exibirpilhafinal (pilha ***tabuleiro, int njogadores, int tam)
         printf("  J      J      J      J\n  1      2      3      4 ");
         return;
 
-}
-
-void exibirtabuleiroepilhaatual(pilha ***tabuleiro, int posx, int posy)
-{
-    if(tabuleiro == NULL) return;
-    pilha aux = (*tabuleiro[posx][posy]);
-    printf("TOPO --> ");
-    while(aux != NULL)
-    {
-        putchar('[');
-        switch(aux->cor) //a v b l
-                {
-                case 'A':
-                    Cor(15, 1);
-                    break;
-                case 'V':
-                    Cor(15, 4);
-                    break;
-                case 'B':
-                    Cor(0, 15);
-                    break;
-                case 'L':
-                    Cor(15, 6);
-                    break;
-            }
-        printf(" %c ", aux->cor);
-        Cor(7, 0);
-        if(aux->prox != NULL) printf("]->");
-        else printf("]");
-        aux = aux->prox;
-    }
-    return;
 }
 
 int empilhar(pilha *P1, pilha *P2) {

@@ -4,8 +4,6 @@
 #include <stdbool.h>
 #include <locale.h>
 
-teste
-
 int main() //testes das funções criadas
 {
     setlocale(LC_ALL, "pt_BR.UTF-8");
@@ -60,8 +58,9 @@ int main() //testes das funções criadas
 //----------------------------------------
     int parar=1,cordenada1,cordenada2,jogada,a;
     char cha;
-    do{     
-        if(jogador1.status=true||jogador2.status=true||jogador3.status=true||jogador4.status=true){
+    do{
+        if(jogador1.status==true||jogador2.status==true||jogador3.status==true||jogador4.status==true)
+        {
         if(turno ==1 && jogador1.status==true){
         printf("\n Vez do jogador  número 1 ");
         atual=jogador1;}
@@ -73,7 +72,8 @@ int main() //testes das funções criadas
         atual=jogador3;}
         if(turno ==4 && jogador4.status==true){
         printf("\n Vez do jogador  número 4 ");
-        atual=jogador4;}}
+        atual=jogador4;}
+        }
         else
         break;
 
@@ -84,7 +84,7 @@ int main() //testes das funções criadas
         printf(" e um numero\n");
           scanf("%d",&cordenada1);
 
-        
+
     }
      converte_cordenada( &cordenada1,&cha,&cordenada2,tamtb);
     a=cor_do_topo(tabuleiro,  cordenada1,  cordenada2, atual);
