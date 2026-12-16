@@ -111,13 +111,14 @@ pilha *** criartabuleiro(int tam, int njogadores)
 
 void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária e com certeza não ficará assim por muito tempo
 {
-   int letra=64+tam;
+   int letra = 64 + tam; //64 é A maiúsculo na tabela ASCII, então somando com tam, obtemos a última letra a ser exibida
     if(tabuleiro == NULL)
     {
         printf("ERRO AO EXIBIR TABULEIRO: PONTEIRO PARA O TABULEIRO VAZIO");
         return;
     }
     printf("   ");
+    if(tam == 10) putchar(' ');
     for (int i = 64; i < letra; i++) //exibir tabuleiro
     {
         printf("  %c   ", i + 1);
@@ -127,6 +128,14 @@ void exibirtabuleiro(pilha ***tabuleiro, int tam) //essa função é temporária
     for (int i = 0; i < tam; i++)
     {
         printf(" %d ", i + 1);
+        if(tam >= 10)
+        {
+            putchar(' ');
+            if(i >= 9)
+            {
+                putchar('\b');
+            }
+        }
         for (int j = 0; j < tam; j++)
         {
 
