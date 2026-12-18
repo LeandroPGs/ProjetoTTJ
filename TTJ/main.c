@@ -3,7 +3,7 @@
 #include "Pilha.h"
 #include <stdbool.h>
 #include <locale.h>
-
+ #include <ctype.h>
 int main() //testes das funções criadas
 {
     setlocale(LC_ALL, "pt_BR.UTF-8");
@@ -20,10 +20,10 @@ int main() //testes das funções criadas
     do{
     printf("\n-------------- INFORME O NÚMERO DE JOGADORES---------------------\n");
     scanf("%d",&njogadores);
-    if(njogadores<2||njogadores>5)
+    if(njogadores<2||njogadores>4)
     printf("\n------ERRO--------\n a quantidade de jogadores deve ser maior que 1, menor que 6)");
-    }while(njogadores < 2 || njogadores>5);
-    turno=njogadores;
+    }while(njogadores < 2 || njogadores>4);
+    turno=1;
 //-----------criar tabuleiro---------------------
    tabuleiro = criartabuleiro(tamtb, njogadores);
     exibirtabuleiro(tabuleiro, tamtb);
@@ -59,6 +59,7 @@ int main() //testes das funções criadas
     int parar=1,cordenada1,cordenada2,jogada,a;
     char cha;
     do{
+    do{
         if(jogador1.status==true||jogador2.status==true||jogador3.status==true||jogador4.status==true)
         {
         if(turno ==1 && jogador1.status==true){
@@ -74,18 +75,22 @@ int main() //testes das funções criadas
         printf("\n Vez do jogador  número 4 ");
         atual=jogador4;}
         }
-        else
-        break;
 
 
-            do{
-        printf("\nDigite uma letra\n");
-        scanf(" %c",&cha);
-        printf(" e um numero\n");
-          scanf("%d",&cordenada1);
+  do {
+        printf("\nDigite uma letra: ");
+        scanf(" %c", &cha);
 
+        printf("Digite um numero de 1 a 9: ");
+        scanf("%d", &cordenada1);
 
-    }
+        if (cordenada1 < 1 || cordenada1 > 9) {
+            printf("Numero invalido! Tente novamente.\n");
+        }
+
+    } while (cordenada1 < 1 || cordenada1 > 9);
+
+    printf("Letra: %c | Numero: %d\n", cha, cordenada1);
      converte_cordenada( &cordenada1,&cha,&cordenada2,tamtb);
     a=cor_do_topo(tabuleiro,  cordenada1,  cordenada2, atual);
     if(a!=13)
@@ -103,36 +108,28 @@ do{
      if(a!=13){
         printf("ERRO NA JOGADA\n");
      }
-     while(a!=13);
+     }while(a!=13);
 
  movimento( cordenada1,cordenada2, jogada,tabuleiro,tamtb);
+
   exibirtabuleiro(tabuleiro, tamtb);
         printf("\nparar?\n");
 scanf("%d",&parar);
-if(turno==njogadores)
 turno++;
-turno=1;
+if(turno==njogadores){
+
+turno=1;}
 //verificaçoes
 if(jogador1.status==true)
-varre_matriz( matriz, tam, jogador1);
+ varre_matriz( tabuleiro, tamtb, &jogador1);
 if(jogador2.status==true)
-varre_matriz( matriz, tam, jogador2);
+varre_matriz( tabuleiro, tamtb,& jogador2);
 if(jogador3.status==true)
-varre_matriz( matriz, tam, jogador3);
+varre_matriz( tabuleiro, tamtb,& jogador3);
 if(jogador4.status==true)
-varre_matriz( matriz, tam, jogador4);
+varre_matriz( tabuleiro, tamtb,& jogador4);
     }while(parar!=0);
     exibirpilhafinal(tabuleiro, njogadores, tamtb);
-   /*/ exibirtabuleiroepilhaatual(tabuleiro, 2, 2);
-    putchar('\n');
-    empilhar(tabuleiro[1][1], tabuleiro[2][2]);
-    exibirtabuleiro(tabuleiro, tamtb);
-    exibirtabuleiroepilhaatual(tabuleiro, 2, 2);
-    putchar('\n');
-    empilhar(tabuleiro[0][0], tabuleiro[2][2]);
-    putchar('\n');
-    exibirtabuleiro(tabuleiro, tamtb);
-    putchar('\n');
-    exibirtabuleiroepilhaatual(tabuleiro, 2, 2);*//**/
+
     return 0;
 }
